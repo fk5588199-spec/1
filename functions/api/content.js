@@ -1,0 +1,1 @@
+export async function onRequestGet({env}){const data=await env.CONTENT.get("site-content","json");return Response.json(data||{});}
