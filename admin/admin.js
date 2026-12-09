@@ -41,9 +41,8 @@ $("#save").onclick=async()=>{
   const d={...current};
   document.querySelectorAll("[data-field]").forEach(e=>d[e.dataset.field]=e.value);
   d.photos=[...document.querySelectorAll(".photo-row")].map(w=>({url:w.querySelector(".url").value.trim(),caption:w.querySelector(".caption").value.trim()})).filter(p=>p.url);
-  if(d.photos.some(p=>!/^https:\\/\\/\\S+$/i.test(p.url))){
-    $("#saveMessage").textContent="Every photo link must be a valid HTTPS URL.";return;
-  }
+  const invalid=d.photos.some(p=>{try{return new URL(p.url).protocol!=="https:"}catch{return true}});
+  if(invalid){$("#saveMessage").textContent="Every photo link must be a valid HTTPS URL.";return}
   try{
     $("#save").disabled=true;$("#status").textContent="Saving…";$("#saveMessage").textContent="";
     await api("/api/save",d);current=d;
