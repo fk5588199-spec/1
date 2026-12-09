@@ -1,1 +1,49 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Private editor</title><link rel="stylesheet" href="/admin/admin.css"></head><body><main><a class="back" href="/">← View public website</a><section class="panel"><div class="tag">PRIVATE AREA</div><h1>Your little editor</h1><p class="sub">Only you can edit the page. Your saved changes appear on the public website.</p><div id="loginBox"><label>Admin password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password"><button id="login">Unlock editor</button><p id="loginError" class="error"></p></div><div id="editor" hidden><div class="toolbar"><span id="status">Editor unlocked</span><button class="secondary" id="logout">Log out</button></div><h2>Main page</h2><label>Headline</label><input data-field="headline"><label>Introduction</label><textarea data-field="intro"></textarea><h2>Love letter</h2><label>Section heading</label><input data-field="letterTitle"><label>Message</label><textarea data-field="message" rows="5"></textarea><label>Signature</label><input data-field="signature"><h2>Photos</h2><p class="hint">Paste public HTTPS image links. Add up to six photos.</p><div id="photos"></div><button class="secondary" id="addPhoto">+ Add photo</button><h2>Closing section</h2><label>Heading</label><input data-field="endingTitle"><label>Closing text</label><textarea data-field="endingText"></textarea><label>Signature</label><input data-field="endingSignature"><div class="actions"><button id="save">Save changes</button></div><p id="saveMessage" class="hint"></p></div></section></main><script src="/admin/admin.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Private editor</title>
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<main>
+<a class="back" href="/">← View public website</a>
+<section class="panel">
+<div class="tag">PRIVATE AREA</div>
+<h1>Your little editor</h1>
+<p class="sub">Only you can edit the page. Your saved changes appear on the public website.</p>
+<div id="loginBox">
+<label for="password">Admin password</label>
+<input id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+<button id="login" type="button">Unlock editor</button>
+<p id="loginError" class="error" role="alert" aria-live="polite"></p>
+</div>
+<div id="editor" hidden>
+<div class="toolbar"><span id="status" role="status" aria-live="polite">Editor unlocked</span><button class="secondary" id="logout" type="button">Log out</button></div>
+<h2>Main page</h2>
+<label for="headline">Headline</label><input id="headline" data-field="headline">
+<label for="intro">Introduction</label><textarea id="intro" data-field="intro"></textarea>
+<h2>Love letter</h2>
+<label for="letterTitle">Section heading</label><input id="letterTitle" data-field="letterTitle">
+<label for="message">Message</label><textarea id="message" data-field="message" rows="5"></textarea>
+<label for="signature">Signature</label><input id="signature" data-field="signature">
+<h2>Photos</h2>
+<label for="photosTitle">Photos heading</label><input id="photosTitle" data-field="photosTitle">
+<label for="photosCaption">Photos introduction</label><textarea id="photosCaption" data-field="photosCaption"></textarea>
+<p class="hint">Paste public HTTPS image links. Add up to six photos.</p>
+<div id="photos"></div>
+<button class="secondary" id="addPhoto" type="button">+ Add photo</button>
+<h2>Closing section</h2>
+<label for="endingTitle">Heading</label><input id="endingTitle" data-field="endingTitle">
+<label for="endingText">Closing text</label><textarea id="endingText" data-field="endingText"></textarea>
+<label for="endingSignature">Signature</label><input id="endingSignature" data-field="endingSignature">
+<div class="actions"><button id="save" type="button">Save changes</button></div>
+<p id="saveMessage" class="hint" role="status" aria-live="polite"></p>
+</div>
+</section>
+</main>
+<script src="/admin/admin.js" defer></script>
+</body>
+</html>
